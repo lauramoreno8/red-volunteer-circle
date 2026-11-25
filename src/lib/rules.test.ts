@@ -1,0 +1,92 @@
+import { describe, expect, it } from "vitest";
+import {
+  DEFAULT_CONFIG,
+  HOUR,
+  MIN,
+  DAY,
+  MAX_INTERESTS,
+  MAX_SKILLS,
+  canCertify,
+  checkinState,
+  confirmDeadline,
+  rankFor,
+  runAssignment,
+  surveyState,
+  weightedHours,
+  withinCheckinRadius,
+} from "./rules";
+
+describe("reglas de voluntariado", () => {
+  it("limita a 5 habilidades y 3 áreas de interés", () => {
+    expect(MAX_SKILLS).toBe(5);
+    expect(MAX_INTERESTS).toBe(3);
+  });
+
+  it("permite check-in solo a menos de 200 metros", () => {
+    const site = { lat: 4.65, lng: -74.06 };
+    expect(withinCheckinRadius({ lat: 4.6513, lng: -74.06 }, site)).toBe(true); // ~145 m
+    expect(withinCheckinRadius({ lat: 4.6522, lng: -74.06 }, site)).toBe(false); // ~245 m
+  });
+
+  it("abre el check-in de 30 min antes a 60 min después del inicio", () => {
+    const start = 1_000 * HOUR;
+    expect(checkinState(start, start - 31 * MIN)).toBe("antes");
+    expect(checkinState(start, start - 30 * MIN)).toBe("abierto");
+    expect(checkinState(start, start + 60 * MIN)).toBe("abierto");
+    expect(checkinState(start, start + 61 * MIN)).toBe("cerrado");
+  });
+
+  it("da 48 h para confirmar la participación", () => {
+    expect(confirmDeadline(0, false)).toBe(48 * HOUR);
+  });
+
+  it("solo genera constancia con 10 horas o más", () => {
+    expect(canCertify(9.9)).toBe(false);
+    expect(canCertify(10)).toBe(true);
+  });
+
+  it("asciende de rango al superar los umbrales y pondera las horas", () => {
+    expect(rankFor(39, DEFAULT_CONFIG)).toBe("Novato");
+    expect(rankFor(40, DEFAULT_CONFIG)).toBe("Experto");
+    expect(rankFor(120, DEFAULT_CONFIG)).toBe("Líder");
+    const flags = { nocturna: true, feriado: false, riesgo: false };
+    expect(weightedHours(0, 4 * HOUR, flags, DEFAULT_CONFIG)).toBe(6);
+  });
+
+  it("asigna primero Líder, luego Experto, luego Novato, y por horas dentro del rango", () => {
+    const roles = [{ id: "r", skillIds: ["s"], count: 2 }];
+    const c = (id: string, rank: "Novato" | "Experto" | "Líder", hours: number) => ({
+      id,
+      rank,
+      hours,
+      skills: ["s"],
+      roleIds: ["r"],
+      available: true,
+    });
+    const out = runAssignment(roles, [
+      c("novato", "Novato", 39),
+      c("experto-bajo", "Experto", 50),
+      c("lider", "Líder", 121),
+      c("experto-alto", "Experto", 90),
+    ]);
+    expect(out.assigned.map((a) => a.id)).toEqual(["lider", "experto-alto"]);
+    expect(out.waitlist).toEqual(["experto-bajo", "novato"]);
+  });
+
+  it("asigna el rol que mejor coincide con las habilidades principales", () => {
+    const roles = [
+      { id: "secundaria", skillIds: ["b"], count: 1 },
+      { id: "principal", skillIds: ["a"], count: 1 },
+    ];
+    const out = runAssignment(roles, [
+      { id: "v", rank: "Novato", hours: 1, skills: ["a", "b"], roleIds: ["secundaria", "principal"], available: true },
+    ]);
+    expect(out.assigned).toEqual([{ id: "v", roleId: "principal" }]);
+  });
+
+  it("abre la encuesta 24 h después del cierre y por 7 días", () => {
+    expect(surveyState(0, 23 * HOUR)).toBe("pronto");
+    expect(surveyState(0, 25 * HOUR)).toBe("abierta");
+    expect(surveyState(0, 24 * HOUR + 7 * DAY + MIN)).toBe("cerrada");
+  });
+});
