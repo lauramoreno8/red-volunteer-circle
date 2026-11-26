@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as VoluntariosRouteImport } from './routes/voluntarios'
+import { Route as JornadasIndexRouteImport } from './routes/jornadas.index'
+import { Route as JornadasIdRouteImport } from './routes/jornadas.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +36,32 @@ const VoluntariosRoute = VoluntariosRouteImport.update({
   path: '/voluntarios',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JornadasIndexRoute = JornadasIndexRouteImport.update({
+  id: '/jornadas/',
+  path: '/jornadas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JornadasIdRoute = JornadasIdRouteImport.update({
+  id: '/jornadas/$id',
+  path: '/jornadas/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/perfil': typeof PerfilRoute
   '/registro': typeof RegistroRoute
   '/voluntarios': typeof VoluntariosRoute
+  '/jornadas/$id': typeof JornadasIdRoute
+  '/jornadas/': typeof JornadasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/perfil': typeof PerfilRoute
   '/registro': typeof RegistroRoute
   '/voluntarios': typeof VoluntariosRoute
+  '/jornadas/$id': typeof JornadasIdRoute
+  '/jornadas': typeof JornadasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,34 @@ export interface FileRoutesById {
   '/perfil': typeof PerfilRoute
   '/registro': typeof RegistroRoute
   '/voluntarios': typeof VoluntariosRoute
+  '/jornadas/$id': typeof JornadasIdRoute
+  '/jornadas/': typeof JornadasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/perfil' | '/registro' | '/voluntarios'
+  fullPaths:
+    | '/'
+    | '/perfil'
+    | '/registro'
+    | '/voluntarios'
+    | '/jornadas/$id'
+    | '/jornadas/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/perfil' | '/registro' | '/voluntarios'
-  id: '__root__' | '/' | '/perfil' | '/registro' | '/voluntarios'
+  to:
+    | '/'
+    | '/perfil'
+    | '/registro'
+    | '/voluntarios'
+    | '/jornadas/$id'
+    | '/jornadas'
+  id:
+    | '__root__'
+    | '/'
+    | '/perfil'
+    | '/registro'
+    | '/voluntarios'
+    | '/jornadas/$id'
+    | '/jornadas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +104,8 @@ export interface RootRouteChildren {
   PerfilRoute: typeof PerfilRoute
   RegistroRoute: typeof RegistroRoute
   VoluntariosRoute: typeof VoluntariosRoute
+  JornadasIdRoute: typeof JornadasIdRoute
+  JornadasIndexRoute: typeof JornadasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +138,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoluntariosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jornadas/': {
+      id: '/jornadas/'
+      path: '/jornadas'
+      fullPath: '/jornadas/'
+      preLoaderRoute: typeof JornadasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jornadas/$id': {
+      id: '/jornadas/$id'
+      path: '/jornadas/$id'
+      fullPath: '/jornadas/$id'
+      preLoaderRoute: typeof JornadasIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +160,8 @@ const rootRouteChildren: RootRouteChildren = {
   PerfilRoute: PerfilRoute,
   RegistroRoute: RegistroRoute,
   VoluntariosRoute: VoluntariosRoute,
+  JornadasIdRoute: JornadasIdRoute,
+  JornadasIndexRoute: JornadasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

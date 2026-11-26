@@ -1,18 +1,13 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import {
-  BarChart3,
   Bell,
   CalendarDays,
-  ClipboardList,
   HandHeart,
   Home,
   RotateCcw,
-  Settings2,
-  Sparkles,
   UserRound,
   Users,
-  Wrench,
 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
@@ -26,22 +21,17 @@ const NAV: Record<Persona, NavItem[]> = {
   voluntario: [
     { to: "/", label: "Inicio", icon: Home },
     { to: "/jornadas", label: "Jornadas", icon: CalendarDays },
-    { to: "/mis-jornadas", label: "Mis jornadas", icon: ClipboardList },
     { to: "/perfil", label: "Mi perfil", icon: UserRound },
     { to: "/voluntarios", label: "Comunidad", icon: Users },
   ],
   coordinador: [
     { to: "/", label: "Inicio", icon: Home },
-    { to: "/coordinacion", label: "Mis jornadas", icon: ClipboardList },
-    { to: "/instrumentos", label: "Instrumentos", icon: Wrench },
+    { to: "/jornadas", label: "Jornadas", icon: CalendarDays },
     { to: "/voluntarios", label: "Voluntarios", icon: Users },
   ],
   admin: [
-    { to: "/dashboard", label: "Tablero de impacto", icon: BarChart3 },
-    { to: "/admin/habilidades", label: "Habilidades", icon: Sparkles },
-    { to: "/admin/configuracion", label: "Horas y rangos", icon: Settings2 },
-    { to: "/instrumentos", label: "Instrumentos", icon: Wrench },
-    { to: "/coordinacion", label: "Jornadas", icon: ClipboardList },
+    { to: "/", label: "Inicio", icon: Home },
+    { to: "/jornadas", label: "Jornadas", icon: CalendarDays },
     { to: "/voluntarios", label: "Voluntarios", icon: Users },
   ],
 };

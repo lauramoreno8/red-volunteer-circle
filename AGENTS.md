@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Demo state lives in `src/lib/store.ts` (browser localStorage, no backend); pages read it with `useDB()` and mutate only through `actions`. Why: one place for every flow until a real backend exists.
+- Business rules are pure functions in `src/lib/rules.ts` with tests in `rules.test.ts`. Why: limits and ordering stay testable without UI.
+- `AppShell` renders pages only after mount. Why: seeded dates and localStorage differ between server and browser.
