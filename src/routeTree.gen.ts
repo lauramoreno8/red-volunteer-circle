@@ -10,15 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as InstrumentosRouteImport } from './routes/instrumentos'
+import { Route as MisJornadasRouteImport } from './routes/mis-jornadas'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as VoluntariosRouteImport } from './routes/voluntarios'
+import { Route as CoordinacionIndexRouteImport } from './routes/coordinacion.index'
+import { Route as CoordinacionIdRouteImport } from './routes/coordinacion.$id'
+import { Route as CoordinacionNuevaRouteImport } from './routes/coordinacion.nueva'
 import { Route as JornadasIndexRouteImport } from './routes/jornadas.index'
 import { Route as JornadasIdRouteImport } from './routes/jornadas.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstrumentosRoute = InstrumentosRouteImport.update({
+  id: '/instrumentos',
+  path: '/instrumentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MisJornadasRoute = MisJornadasRouteImport.update({
+  id: '/mis-jornadas',
+  path: '/mis-jornadas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PerfilRoute = PerfilRouteImport.update({
@@ -36,6 +51,21 @@ const VoluntariosRoute = VoluntariosRouteImport.update({
   path: '/voluntarios',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoordinacionIndexRoute = CoordinacionIndexRouteImport.update({
+  id: '/coordinacion/',
+  path: '/coordinacion/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoordinacionIdRoute = CoordinacionIdRouteImport.update({
+  id: '/coordinacion/$id',
+  path: '/coordinacion/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoordinacionNuevaRoute = CoordinacionNuevaRouteImport.update({
+  id: '/coordinacion/nueva',
+  path: '/coordinacion/nueva',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JornadasIndexRoute = JornadasIndexRouteImport.update({
   id: '/jornadas/',
   path: '/jornadas/',
@@ -49,62 +79,97 @@ const JornadasIdRoute = JornadasIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/instrumentos': typeof InstrumentosRoute
+  '/mis-jornadas': typeof MisJornadasRoute
   '/perfil': typeof PerfilRoute
   '/registro': typeof RegistroRoute
   '/voluntarios': typeof VoluntariosRoute
+  '/coordinacion/$id': typeof CoordinacionIdRoute
+  '/coordinacion/nueva': typeof CoordinacionNuevaRoute
   '/jornadas/$id': typeof JornadasIdRoute
+  '/coordinacion/': typeof CoordinacionIndexRoute
   '/jornadas/': typeof JornadasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/instrumentos': typeof InstrumentosRoute
+  '/mis-jornadas': typeof MisJornadasRoute
   '/perfil': typeof PerfilRoute
   '/registro': typeof RegistroRoute
   '/voluntarios': typeof VoluntariosRoute
+  '/coordinacion/$id': typeof CoordinacionIdRoute
+  '/coordinacion/nueva': typeof CoordinacionNuevaRoute
   '/jornadas/$id': typeof JornadasIdRoute
+  '/coordinacion': typeof CoordinacionIndexRoute
   '/jornadas': typeof JornadasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/instrumentos': typeof InstrumentosRoute
+  '/mis-jornadas': typeof MisJornadasRoute
   '/perfil': typeof PerfilRoute
   '/registro': typeof RegistroRoute
   '/voluntarios': typeof VoluntariosRoute
+  '/coordinacion/$id': typeof CoordinacionIdRoute
+  '/coordinacion/nueva': typeof CoordinacionNuevaRoute
   '/jornadas/$id': typeof JornadasIdRoute
+  '/coordinacion/': typeof CoordinacionIndexRoute
   '/jornadas/': typeof JornadasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/instrumentos'
+    | '/mis-jornadas'
     | '/perfil'
     | '/registro'
     | '/voluntarios'
+    | '/coordinacion/$id'
+    | '/coordinacion/nueva'
     | '/jornadas/$id'
+    | '/coordinacion/'
     | '/jornadas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/instrumentos'
+    | '/mis-jornadas'
     | '/perfil'
     | '/registro'
     | '/voluntarios'
+    | '/coordinacion/$id'
+    | '/coordinacion/nueva'
     | '/jornadas/$id'
+    | '/coordinacion'
     | '/jornadas'
   id:
     | '__root__'
     | '/'
+    | '/instrumentos'
+    | '/mis-jornadas'
     | '/perfil'
     | '/registro'
     | '/voluntarios'
+    | '/coordinacion/$id'
+    | '/coordinacion/nueva'
     | '/jornadas/$id'
+    | '/coordinacion/'
     | '/jornadas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  InstrumentosRoute: typeof InstrumentosRoute
+  MisJornadasRoute: typeof MisJornadasRoute
   PerfilRoute: typeof PerfilRoute
   RegistroRoute: typeof RegistroRoute
   VoluntariosRoute: typeof VoluntariosRoute
+  CoordinacionIdRoute: typeof CoordinacionIdRoute
+  CoordinacionNuevaRoute: typeof CoordinacionNuevaRoute
   JornadasIdRoute: typeof JornadasIdRoute
+  CoordinacionIndexRoute: typeof CoordinacionIndexRoute
   JornadasIndexRoute: typeof JornadasIndexRoute
 }
 
@@ -115,6 +180,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instrumentos': {
+      id: '/instrumentos'
+      path: '/instrumentos'
+      fullPath: '/instrumentos'
+      preLoaderRoute: typeof InstrumentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mis-jornadas': {
+      id: '/mis-jornadas'
+      path: '/mis-jornadas'
+      fullPath: '/mis-jornadas'
+      preLoaderRoute: typeof MisJornadasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/perfil': {
@@ -138,6 +217,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoluntariosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/coordinacion/': {
+      id: '/coordinacion/'
+      path: '/coordinacion'
+      fullPath: '/coordinacion/'
+      preLoaderRoute: typeof CoordinacionIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coordinacion/$id': {
+      id: '/coordinacion/$id'
+      path: '/coordinacion/$id'
+      fullPath: '/coordinacion/$id'
+      preLoaderRoute: typeof CoordinacionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coordinacion/nueva': {
+      id: '/coordinacion/nueva'
+      path: '/coordinacion/nueva'
+      fullPath: '/coordinacion/nueva'
+      preLoaderRoute: typeof CoordinacionNuevaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/jornadas/': {
       id: '/jornadas/'
       path: '/jornadas'
@@ -157,10 +257,15 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  InstrumentosRoute: InstrumentosRoute,
+  MisJornadasRoute: MisJornadasRoute,
   PerfilRoute: PerfilRoute,
   RegistroRoute: RegistroRoute,
   VoluntariosRoute: VoluntariosRoute,
+  CoordinacionIdRoute: CoordinacionIdRoute,
+  CoordinacionNuevaRoute: CoordinacionNuevaRoute,
   JornadasIdRoute: JornadasIdRoute,
+  CoordinacionIndexRoute: CoordinacionIndexRoute,
   JornadasIndexRoute: JornadasIndexRoute,
 }
 export const routeTree = rootRouteImport

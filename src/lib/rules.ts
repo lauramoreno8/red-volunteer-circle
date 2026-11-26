@@ -186,3 +186,40 @@ export function isAvailable(avail: Avail[], startMs: number, endMs: number): boo
     return dayOk && a.from < to && a.to > from;
   });
 }
+
+export interface JornadaDraft {
+  title: string;
+  address: string;
+  start: number;
+  end: number;
+  capacity: number;
+  roles: { name: string; skillIds: string[]; count: number }[];
+}
+
+/** Validación de una jornada antes de guardarla (HU-04). Lista vacía = válida. */
+export function jornadaErrors(j: JornadaDraft, nowMs: number): string[] {
+  const e: string[] = [];
+  if (j.title.trim().length < 3) e.push("Escribe un título para la jornada.");
+  if (j.address.trim().length < 5) e.push("Escribe una dirección válida.");
+  if (!(j.start > nowMs)) e.push("La fecha y hora de inicio deben ser futuras.");
+  if (!(j.end > j.start)) e.push("La hora de fin debe ser posterior al inicio.");
+  if (!(j.capacity >= 1)) e.push("El aforo debe ser de al menos 1 persona.");
+  if (j.roles.length === 0) e.push("Agrega al menos un rol.");
+  for (const r of j.roles) {
+    const n = r.name.trim() || "sin nombre";
+    if (!r.name.trim()) e.push("Cada rol necesita un nombre.");
+    if (r.skillIds.length === 0) e.push(`El rol «${n}» necesita al menos una habilidad.`);
+    if (!(r.count >= 1)) e.push(`El rol «${n}» necesita al menos 1 voluntario.`);
+  }
+  return e;
+}
+
+/** Validación de coeficientes y umbrales de rango (HU-11). */
+export function configErrors(c: Config): string[] {
+  const e: string[] = [];
+  if (![c.coefNocturna, c.coefFeriado, c.coefRiesgo].every((x) => x >= 1))
+    e.push("Los coeficientes deben ser iguales o mayores a 1.");
+  if (!(c.umbralExperto > 0)) e.push("El umbral de Experto debe ser mayor que 0 horas.");
+  if (!(c.umbralLider > c.umbralExperto)) e.push("El umbral de Líder debe ser mayor que el de Experto.");
+  return e;
+}

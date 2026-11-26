@@ -1,11 +1,17 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import {
+  Award,
+  BarChart3,
   Bell,
   CalendarDays,
+  ClipboardCheck,
+  ClipboardList,
   HandHeart,
   Home,
+  Package,
   RotateCcw,
+  Tags,
   UserRound,
   Users,
 } from "lucide-react";
@@ -21,17 +27,22 @@ const NAV: Record<Persona, NavItem[]> = {
   voluntario: [
     { to: "/", label: "Inicio", icon: Home },
     { to: "/jornadas", label: "Jornadas", icon: CalendarDays },
+    { to: "/mis-jornadas", label: "Mis jornadas", icon: ClipboardCheck },
     { to: "/perfil", label: "Mi perfil", icon: UserRound },
     { to: "/voluntarios", label: "Comunidad", icon: Users },
   ],
   coordinador: [
     { to: "/", label: "Inicio", icon: Home },
-    { to: "/jornadas", label: "Jornadas", icon: CalendarDays },
+    { to: "/coordinacion", label: "Coordinación", icon: ClipboardList },
+    { to: "/instrumentos", label: "Instrumentos", icon: Package },
     { to: "/voluntarios", label: "Voluntarios", icon: Users },
   ],
   admin: [
     { to: "/", label: "Inicio", icon: Home },
-    { to: "/jornadas", label: "Jornadas", icon: CalendarDays },
+    { to: "/admin/tablero", label: "Tablero de impacto", icon: BarChart3 },
+    { to: "/admin/habilidades", label: "Habilidades", icon: Tags },
+    { to: "/admin/horas", label: "Horas y rangos", icon: Award },
+    { to: "/instrumentos", label: "Instrumentos", icon: Package },
     { to: "/voluntarios", label: "Voluntarios", icon: Users },
   ],
 };

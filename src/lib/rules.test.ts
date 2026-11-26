@@ -8,7 +8,9 @@ import {
   MAX_SKILLS,
   canCertify,
   checkinState,
+  configErrors,
   confirmDeadline,
+  jornadaErrors,
   rankFor,
   runAssignment,
   surveyState,
@@ -88,5 +90,21 @@ describe("reglas de voluntariado", () => {
     expect(surveyState(0, 23 * HOUR)).toBe("pronto");
     expect(surveyState(0, 25 * HOUR)).toBe("abierta");
     expect(surveyState(0, 24 * HOUR + 7 * DAY + MIN)).toBe("cerrada");
+  });
+  it("exige fecha futura y al menos una habilidad por rol al crear una jornada", () => {
+    const base = { title: "Jornada", address: "Calle 1 # 2-3", start: 2 * HOUR, end: 3 * HOUR, capacity: 10 };
+    const rol = { name: "Apoyo", skillIds: ["s1"], count: 2 };
+    expect(jornadaErrors({ ...base, roles: [rol] }, HOUR)).toEqual([]);
+    expect(jornadaErrors({ ...base, roles: [rol] }, 2 * HOUR)).toContain("La fecha y hora de inicio deben ser futuras.");
+    expect(jornadaErrors({ ...base, roles: [{ ...rol, skillIds: [] }] }, HOUR)).toContain(
+      "El rol «Apoyo» necesita al menos una habilidad.",
+    );
+    expect(jornadaErrors({ ...base, roles: [] }, HOUR)).toContain("Agrega al menos un rol.");
+  });
+
+  it("exige que el umbral de Líder supere al de Experto", () => {
+    expect(configErrors(DEFAULT_CONFIG)).toEqual([]);
+    expect(configErrors({ ...DEFAULT_CONFIG, umbralLider: DEFAULT_CONFIG.umbralExperto })).toHaveLength(1);
+    expect(configErrors({ ...DEFAULT_CONFIG, coefRiesgo: 0.5 })).toHaveLength(1);
   });
 });
