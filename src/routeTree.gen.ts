@@ -15,6 +15,9 @@ import { Route as MisJornadasRouteImport } from './routes/mis-jornadas'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as VoluntariosRouteImport } from './routes/voluntarios'
+import { Route as AdminHabilidadesRouteImport } from './routes/admin.habilidades'
+import { Route as AdminHorasRouteImport } from './routes/admin.horas'
+import { Route as AdminTableroRouteImport } from './routes/admin.tablero'
 import { Route as CoordinacionIndexRouteImport } from './routes/coordinacion.index'
 import { Route as CoordinacionIdRouteImport } from './routes/coordinacion.$id'
 import { Route as CoordinacionNuevaRouteImport } from './routes/coordinacion.nueva'
@@ -51,6 +54,21 @@ const VoluntariosRoute = VoluntariosRouteImport.update({
   path: '/voluntarios',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminHabilidadesRoute = AdminHabilidadesRouteImport.update({
+  id: '/admin/habilidades',
+  path: '/admin/habilidades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminHorasRoute = AdminHorasRouteImport.update({
+  id: '/admin/horas',
+  path: '/admin/horas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTableroRoute = AdminTableroRouteImport.update({
+  id: '/admin/tablero',
+  path: '/admin/tablero',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CoordinacionIndexRoute = CoordinacionIndexRouteImport.update({
   id: '/coordinacion/',
   path: '/coordinacion/',
@@ -84,6 +102,9 @@ export interface FileRoutesByFullPath {
   '/perfil': typeof PerfilRoute
   '/registro': typeof RegistroRoute
   '/voluntarios': typeof VoluntariosRoute
+  '/admin/habilidades': typeof AdminHabilidadesRoute
+  '/admin/horas': typeof AdminHorasRoute
+  '/admin/tablero': typeof AdminTableroRoute
   '/coordinacion/$id': typeof CoordinacionIdRoute
   '/coordinacion/nueva': typeof CoordinacionNuevaRoute
   '/jornadas/$id': typeof JornadasIdRoute
@@ -97,6 +118,9 @@ export interface FileRoutesByTo {
   '/perfil': typeof PerfilRoute
   '/registro': typeof RegistroRoute
   '/voluntarios': typeof VoluntariosRoute
+  '/admin/habilidades': typeof AdminHabilidadesRoute
+  '/admin/horas': typeof AdminHorasRoute
+  '/admin/tablero': typeof AdminTableroRoute
   '/coordinacion/$id': typeof CoordinacionIdRoute
   '/coordinacion/nueva': typeof CoordinacionNuevaRoute
   '/jornadas/$id': typeof JornadasIdRoute
@@ -111,6 +135,9 @@ export interface FileRoutesById {
   '/perfil': typeof PerfilRoute
   '/registro': typeof RegistroRoute
   '/voluntarios': typeof VoluntariosRoute
+  '/admin/habilidades': typeof AdminHabilidadesRoute
+  '/admin/horas': typeof AdminHorasRoute
+  '/admin/tablero': typeof AdminTableroRoute
   '/coordinacion/$id': typeof CoordinacionIdRoute
   '/coordinacion/nueva': typeof CoordinacionNuevaRoute
   '/jornadas/$id': typeof JornadasIdRoute
@@ -126,6 +153,9 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/registro'
     | '/voluntarios'
+    | '/admin/habilidades'
+    | '/admin/horas'
+    | '/admin/tablero'
     | '/coordinacion/$id'
     | '/coordinacion/nueva'
     | '/jornadas/$id'
@@ -139,6 +169,9 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/registro'
     | '/voluntarios'
+    | '/admin/habilidades'
+    | '/admin/horas'
+    | '/admin/tablero'
     | '/coordinacion/$id'
     | '/coordinacion/nueva'
     | '/jornadas/$id'
@@ -152,6 +185,9 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/registro'
     | '/voluntarios'
+    | '/admin/habilidades'
+    | '/admin/horas'
+    | '/admin/tablero'
     | '/coordinacion/$id'
     | '/coordinacion/nueva'
     | '/jornadas/$id'
@@ -166,6 +202,9 @@ export interface RootRouteChildren {
   PerfilRoute: typeof PerfilRoute
   RegistroRoute: typeof RegistroRoute
   VoluntariosRoute: typeof VoluntariosRoute
+  AdminHabilidadesRoute: typeof AdminHabilidadesRoute
+  AdminHorasRoute: typeof AdminHorasRoute
+  AdminTableroRoute: typeof AdminTableroRoute
   CoordinacionIdRoute: typeof CoordinacionIdRoute
   CoordinacionNuevaRoute: typeof CoordinacionNuevaRoute
   JornadasIdRoute: typeof JornadasIdRoute
@@ -217,6 +256,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoluntariosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/habilidades': {
+      id: '/admin/habilidades'
+      path: '/admin/habilidades'
+      fullPath: '/admin/habilidades'
+      preLoaderRoute: typeof AdminHabilidadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/horas': {
+      id: '/admin/horas'
+      path: '/admin/horas'
+      fullPath: '/admin/horas'
+      preLoaderRoute: typeof AdminHorasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/tablero': {
+      id: '/admin/tablero'
+      path: '/admin/tablero'
+      fullPath: '/admin/tablero'
+      preLoaderRoute: typeof AdminTableroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/coordinacion/': {
       id: '/coordinacion/'
       path: '/coordinacion'
@@ -262,6 +322,9 @@ const rootRouteChildren: RootRouteChildren = {
   PerfilRoute: PerfilRoute,
   RegistroRoute: RegistroRoute,
   VoluntariosRoute: VoluntariosRoute,
+  AdminHabilidadesRoute: AdminHabilidadesRoute,
+  AdminHorasRoute: AdminHorasRoute,
+  AdminTableroRoute: AdminTableroRoute,
   CoordinacionIdRoute: CoordinacionIdRoute,
   CoordinacionNuevaRoute: CoordinacionNuevaRoute,
   JornadasIdRoute: JornadasIdRoute,
