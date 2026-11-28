@@ -10,12 +10,13 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { pageHead } from "@/lib/brand";
+import { INSTRUMENT_PERSONAS } from "@/lib/rules";
 import { INSTR_CATEGORIES, actions, uid, useDB, type InstrStatus, type Instrument } from "@/lib/store";
 
 export const Route = createFileRoute("/instrumentos")({
   head: () => pageHead("Instrumentos y materiales", "Catálogo de instrumentos y materiales disponibles para las jornadas."),
   component: () => (
-    <Only personas={["coordinador", "admin"]}>
+    <Only personas={INSTRUMENT_PERSONAS}>
       <Instrumentos />
     </Only>
   ),

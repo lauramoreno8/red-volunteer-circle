@@ -18,6 +18,15 @@ export const DAY = 86_400_000;
 
 export type Rank = "Novato" | "Experto" | "Líder";
 
+// Visibilidad de la demo; no sustituye permisos de un backend real.
+export const INSTRUMENT_PERSONAS = ["coordinador"] satisfies ("voluntario" | "coordinador" | "admin")[];
+
+export function notificationRecipients(persona: "voluntario" | "coordinador" | "admin", volunteerId: string): string[] {
+  if (persona === "coordinador") return ["coord"];
+  if (persona === "voluntario") return [volunteerId];
+  return [];
+}
+
 export interface Config {
   coefNocturna: number;
   coefFeriado: number;

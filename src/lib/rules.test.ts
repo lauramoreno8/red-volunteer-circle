@@ -6,6 +6,8 @@ import {
   DAY,
   MAX_INTERESTS,
   MAX_SKILLS,
+  INSTRUMENT_PERSONAS,
+  notificationRecipients,
   canCertify,
   checkinState,
   configErrors,
@@ -19,6 +21,16 @@ import {
 } from "./rules";
 
 describe("reglas de voluntariado", () => {
+  it("reserva la vista de instrumentos al coordinador, excluyendo al administrador", () => {
+    expect(INSTRUMENT_PERSONAS).toEqual(["coordinador"]);
+  });
+
+  it("reserva los avisos del coordinador a su vista y conserva los propios del voluntario", () => {
+    expect(notificationRecipients("coordinador", "v1")).toEqual(["coord"]);
+    expect(notificationRecipients("admin", "v1")).toEqual([]);
+    expect(notificationRecipients("voluntario", "v1")).toEqual(["v1"]);
+  });
+
   it("limita a 5 habilidades y 3 áreas de interés", () => {
     expect(MAX_SKILLS).toBe(5);
     expect(MAX_INTERESTS).toBe(3);

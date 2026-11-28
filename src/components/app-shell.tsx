@@ -19,6 +19,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/lib/brand";
 import { ago } from "@/lib/format";
+import { INSTRUMENT_PERSONAS, notificationRecipients } from "@/lib/rules";
 import { actions, resetDemo, tick, useDB, type Persona } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -42,7 +43,6 @@ const NAV: Record<Persona, NavItem[]> = {
     { to: "/admin/tablero", label: "Tablero de impacto", icon: BarChart3 },
     { to: "/admin/habilidades", label: "Habilidades", icon: Tags },
     { to: "/admin/horas", label: "Horas y rangos", icon: Award },
-    { to: "/instrumentos", label: "Instrumentos", icon: Package },
     { to: "/voluntarios", label: "Voluntarios", icon: Users },
   ],
 };
@@ -55,9 +55,10 @@ const PERSONAS: { id: Persona; label: string }[] = [
 function Notifs() {
   const db = useDB();
   const { persona, volunteerId } = db.session;
-  const to = persona === "voluntario" ? [volunteerId] : ["coord"];
+  const to = notificationRecipients(persona, volunteerId);
   const list = db.notifs.filter((n) => to.includes(n.to)).slice(0, 25);
   const unread = list.filter((n) => !n.read).length;
+  if (to.length === 0) return null;
   return (
     <Popover onOpenChange={(o) => !o && unread > 0 && actions.readNotifs(to)}>
       <PopoverTrigger asChild>
@@ -102,7 +103,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
     );
   const { persona, volunteerId } = db.session;
-  const nav = NAV[persona];
+  const nav = NAV[persona].filter((n) => n.to !== "/instrumentos" || INSTRUMENT_PERSONAS.some((p) => p === persona));
   const linkCls =
     "flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[status=active]:bg-sidebar-primary data-[status=active]:text-sidebar-primary-foreground";
   return (
