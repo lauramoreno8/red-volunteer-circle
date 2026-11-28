@@ -37,7 +37,10 @@ function Instrumentos() {
   const uses = (id: string) => db.jornadas.filter((j) => j.items.some((it) => it.instrumentId === id)).length;
   const save = () => {
     if (!edit) return;
-    if (edit.name.trim().length < 2) return toast.error("Escribe el nombre del instrumento.");
+    if (edit.name.trim().length < 2) {
+      toast.error("Escribe el nombre del instrumento.");
+      return;
+    }
     actions.saveInstrument({ ...edit, id: edit.id || uid(), name: edit.name.trim() });
     toast.success("Instrumento guardado");
     setEdit(null);

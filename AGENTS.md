@@ -33,3 +33,6 @@ use the editor.
 - Demo state lives in `src/lib/store.ts` (browser localStorage, no backend); pages read it with `useDB()` and mutate only through `actions`. Why: one place for every flow until a real backend exists.
 - Business rules are pure functions in `src/lib/rules.ts` with tests in `rules.test.ts`. Why: limits and ordering stay testable without UI.
 - `AppShell` renders pages only after mount. Why: seeded dates and localStorage differ between server and browser.
+- Each persona's screens are separate route files wrapped in `<Only personas>`; the per-persona menu is `NAV` in `app-shell.tsx`. Why: the "Ver como" switcher must never show a screen to the wrong role.
+- Route `head()` uses `pageHead()` from `src/lib/brand.ts`. Why: consistent titles and social metadata.
+- The impact dashboard merges the synthetic history (`src/lib/history.ts`) with rows derived from the live store. Why: trends need a year of data while new activity must show immediately.
