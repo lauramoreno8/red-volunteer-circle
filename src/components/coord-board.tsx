@@ -2,6 +2,7 @@ import { useState } from "react";
 import { GripVertical } from "lucide-react";
 import { toast } from "sonner";
 import { RankBadge, StatusBadge } from "@/components/bits";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import {
   actions,
@@ -58,6 +59,17 @@ export function Board({ j, locked }: { j: Jornada; locked: boolean }) {
         <div className="mt-2 flex items-center justify-between gap-2">
           <span className="text-xs text-muted-foreground">{v.hours.toFixed(1)} h</span>
           <StatusBadge status={i.status} />
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1.5" aria-label={`Habilidades de ${v.name}`}>
+          {v.skills.length === 0 ? (
+            <span className="text-xs text-muted-foreground">Sin habilidades registradas</span>
+          ) : (
+            v.skills.map((s) => (
+              <Badge key={s} variant="secondary" className="max-w-full whitespace-normal break-words">
+                {skillName(db, s)}
+              </Badge>
+            ))
+          )}
         </div>
         {i.possibleReplacement && <p className="mt-1 text-xs font-semibold text-clay">Posible reemplazo (preavisado)</p>}
         {!locked && (
