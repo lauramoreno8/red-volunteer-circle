@@ -243,7 +243,8 @@ export function AvailabilityEditor({ value, onChange, onlyPuntual }: { value: Av
   );
 }
 
-export function PublicProfile({ v, compact }: { v: Volunteer; compact?: boolean }) {
+/** `reveal` muestra el contacto aunque el voluntario lo haya ocultado (solo vista de administración). */
+export function PublicProfile({ v, compact, reveal }: { v: Volunteer; compact?: boolean; reveal?: boolean }) {
   const db = useDB();
   const avg = avgRating(v);
   const initials = v.name
@@ -288,12 +289,14 @@ export function PublicProfile({ v, compact }: { v: Volunteer; compact?: boolean 
         </div>
         {!compact && (
           <div className="mt-4 space-y-1 text-sm">
-            <p className="flex items-center gap-2 text-muted-foreground">
-              <Mail className="size-4" /> {v.hideEmail ? "Correo oculto" : v.email}
-            </p>
-            <p className="flex items-center gap-2 text-muted-foreground">
-              <Phone className="size-4" /> {v.hidePhone ? "Teléfono oculto" : v.phone}
-            </p>
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Mail className="size-4 shrink-0" /> {v.hideEmail && !reveal ? "Correo oculto" : v.email}
+              {v.hideEmail && reveal && <Badge variant="outline">Oculto al público</Badge>}
+            </div>
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Phone className="size-4 shrink-0" /> {v.hidePhone && !reveal ? "Teléfono oculto" : v.phone}
+              {v.hidePhone && reveal && <Badge variant="outline">Oculto al público</Badge>}
+            </div>
           </div>
         )}
       </div>

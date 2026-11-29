@@ -8,6 +8,7 @@ import {
   MAX_SKILLS,
   INSTRUMENT_PERSONAS,
   notificationRecipients,
+  canSeeHiddenContact,
   canCertify,
   checkinState,
   configErrors,
@@ -29,6 +30,12 @@ describe("reglas de voluntariado", () => {
     expect(notificationRecipients("coordinador", "v1")).toEqual(["coord"]);
     expect(notificationRecipients("admin", "v1")).toEqual([]);
     expect(notificationRecipients("voluntario", "v1")).toEqual(["v1"]);
+  });
+
+  it("muestra el correo y el teléfono ocultos solo en la vista de administrador", () => {
+    expect(canSeeHiddenContact("admin")).toBe(true);
+    expect(canSeeHiddenContact("coordinador")).toBe(false);
+    expect(canSeeHiddenContact("voluntario")).toBe(false);
   });
 
   it("limita a 5 habilidades y 3 áreas de interés", () => {

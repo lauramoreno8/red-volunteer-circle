@@ -21,6 +21,11 @@ export type Rank = "Novato" | "Experto" | "Líder";
 // Visibilidad de la demo; no sustituye permisos de un backend real.
 export const INSTRUMENT_PERSONAS = ["coordinador"] satisfies ("voluntario" | "coordinador" | "admin")[];
 
+/** Solo la administración ve el correo y el teléfono que un voluntario ocultó de su perfil público. */
+export function canSeeHiddenContact(persona: "voluntario" | "coordinador" | "admin"): boolean {
+  return persona === "admin";
+}
+
 export function notificationRecipients(persona: "voluntario" | "coordinador" | "admin", volunteerId: string): string[] {
   if (persona === "coordinador") return ["coord"];
   if (persona === "voluntario") return [volunteerId];
