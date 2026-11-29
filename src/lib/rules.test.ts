@@ -9,6 +9,7 @@ import {
   INSTRUMENT_PERSONAS,
   notificationRecipients,
   canSeeHiddenContact,
+  canCancelJornada,
   canCertify,
   checkinState,
   configErrors,
@@ -55,6 +56,14 @@ describe("reglas de voluntariado", () => {
     expect(checkinState(start, start - 30 * MIN)).toBe("abierto");
     expect(checkinState(start, start + 60 * MIN)).toBe("abierto");
     expect(checkinState(start, start + 61 * MIN)).toBe("cerrado");
+  });
+
+  it("no permite cancelar una jornada que ya está en ejecución", () => {
+    const start = 10 * HOUR;
+    expect(canCancelJornada("Publicada", start, start - MIN)).toBe(true);
+    expect(canCancelJornada("Publicada", start, start)).toBe(false);
+    expect(canCancelJornada("Publicada", start, start + HOUR)).toBe(false);
+    expect(canCancelJornada("Borrador", start, start - MIN)).toBe(false);
   });
 
   it("da 48 h para confirmar la participación", () => {

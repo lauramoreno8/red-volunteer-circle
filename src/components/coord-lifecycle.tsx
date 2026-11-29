@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { toInput } from "@/lib/format";
+import { canCancelJornada } from "@/lib/rules";
 import { actions, type Jornada } from "@/lib/store";
 
 type Mode = "publicar" | "reprogramar" | "cancelar";
@@ -63,7 +64,7 @@ export function Lifecycle({ j, now }: { j: Jornada; now: number }) {
           </Button>
         </>
       )}
-      {published && now < j.end && (
+      {canCancelJornada(j.status, j.start, now) && (
         <Button variant="destructive" onClick={() => open("cancelar")}>
           Cancelar jornada
         </Button>

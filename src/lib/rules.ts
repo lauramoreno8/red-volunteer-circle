@@ -26,6 +26,11 @@ export function canSeeHiddenContact(persona: "voluntario" | "coordinador" | "adm
   return persona === "admin";
 }
 
+/** Una jornada publicada solo se puede cancelar antes de que empiece; en ejecución ya no. */
+export function canCancelJornada(status: string, startMs: number, nowMs: number): boolean {
+  return status === "Publicada" && nowMs < startMs;
+}
+
 export function notificationRecipients(persona: "voluntario" | "coordinador" | "admin", volunteerId: string): string[] {
   if (persona === "coordinador") return ["coord"];
   if (persona === "voluntario") return [volunteerId];

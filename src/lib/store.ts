@@ -7,6 +7,7 @@ import {
   HOUR,
   MIN,
   PREAVISO_MIN,
+  canCancelJornada,
   checkinState,
   confirmDeadline,
   isAvailable,
@@ -799,7 +800,7 @@ export const actions = {
   cancel(jornadaId: string, reason: string) {
     update((s) => {
       const j = jorById(s, jornadaId);
-      if (!j) return;
+      if (!j || !canCancelJornada(j.status, j.start, Date.now())) return;
       j.status = "Cancelada";
       const affected = s.inscripciones.filter(
         (i) => i.jornadaId === j.id && ["Confirmado", "Pendiente", "En espera", "Inscrito"].includes(i.status),

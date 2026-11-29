@@ -160,7 +160,7 @@ export function Attendance({ j }: { j: Jornada }) {
               )}
               {i.contactNote && <span className="block">{i.contactNote}</span>}
             </div>
-            <StatusBadge status={i.status} />
+            {!waiting && <StatusBadge status={i.status} />}
             {waiting && i.alerted && (
               <div className="flex gap-2">
                 <Button
