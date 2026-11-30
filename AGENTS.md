@@ -36,3 +36,4 @@ use the editor.
 - Each persona's screens are separate route files wrapped in `<Only personas>`; the per-persona menu is `NAV` in `app-shell.tsx`. Why: the "Ver como" switcher must never show a screen to the wrong role.
 - Route `head()` uses `pageHead()` from `src/lib/brand.ts`. Why: consistent titles and social metadata.
 - The impact dashboard merges the synthetic history (`src/lib/history.ts`) with rows derived from the live store. Why: trends need a year of data while new activity must show immediately.
+- `tick()` restarts the seeded live jornada (`LIVE_DEMO_ID` in `store.ts`) whenever no jornada is running (`isRunning` in `rules.ts`). Why: seeded times are fixed in localStorage, so the in-progress demo would otherwise expire after a few hours.

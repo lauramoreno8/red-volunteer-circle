@@ -10,6 +10,7 @@ import {
   notificationRecipients,
   canSeeHiddenContact,
   canCancelJornada,
+  isRunning,
   canCertify,
   checkinState,
   configErrors,
@@ -134,5 +135,16 @@ describe("reglas de voluntariado", () => {
     expect(configErrors(DEFAULT_CONFIG)).toEqual([]);
     expect(configErrors({ ...DEFAULT_CONFIG, umbralLider: DEFAULT_CONFIG.umbralExperto })).toHaveLength(1);
     expect(configErrors({ ...DEFAULT_CONFIG, coefRiesgo: 0.5 })).toHaveLength(1);
+  });
+});
+
+describe("jornada en ejecución", () => {
+  it("solo cuenta entre el inicio y el fin de una jornada publicada", () => {
+    const start = 1_000 * HOUR;
+    const end = start + 4 * HOUR;
+    expect(isRunning("Publicada", start, end, start - MIN)).toBe(false);
+    expect(isRunning("Publicada", start, end, start + 35 * MIN)).toBe(true);
+    expect(isRunning("Publicada", start, end, end)).toBe(false);
+    expect(isRunning("Finalizada", start, end, start + HOUR)).toBe(false);
   });
 });

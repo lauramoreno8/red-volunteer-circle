@@ -11,6 +11,7 @@ import {
   checkinState,
   confirmDeadline,
   isAvailable,
+  isRunning,
   meetsRole,
   rankFor,
   runAssignment,
@@ -980,10 +981,32 @@ export const actions = {
   },
 };
 
+/**
+ * Los datos de ejemplo se guardan con horas fijas: pasadas unas horas ya no queda ninguna
+ * jornada en ejecución. Cuando eso ocurre, la jornada de ejemplo en curso vuelve a empezar.
+ */
+const LIVE_DEMO_ID = "j2";
+function reviveLiveDemo(s: DB, now: number): boolean {
+  if (s.jornadas.some((j) => isRunning(j.status, j.start, j.end, now))) return false;
+  const at = s.jornadas.findIndex((j) => j.id === LIVE_DEMO_ID);
+  if (at < 0) return false;
+  const fresh = seed(now);
+  const j = fresh.jornadas.find((x) => x.id === LIVE_DEMO_ID);
+  if (!j) return false;
+  const ins = fresh.inscripciones.filter(
+    (i) => i.jornadaId === LIVE_DEMO_ID && s.volunteers.some((v) => v.id === i.volunteerId),
+  );
+  s.jornadas[at] = j;
+  s.inscripciones = [...s.inscripciones.filter((i) => i.jornadaId !== LIVE_DEMO_ID), ...ins];
+  s.surveys = s.surveys.filter((x) => x.jornadaId !== LIVE_DEMO_ID);
+  s.audit = s.audit.filter((a) => a.jornadaId !== LIVE_DEMO_ID);
+  return true;
+}
+
 /** Procesos automáticos por tiempo (plazos, preavisos, alertas, cierres). */
 export function tick(now = Date.now()) {
   const s = structuredClone(state);
-  let changed = false;
+  let changed = reviveLiveDemo(s, now);
   for (const j of s.jornadas) {
     if (j.status !== "Publicada") continue;
     if (j.closeAt && now >= j.closeAt && !j.algoRun) {

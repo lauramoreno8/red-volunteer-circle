@@ -31,6 +31,11 @@ export function canCancelJornada(status: string, startMs: number, nowMs: number)
   return status === "Publicada" && nowMs < startMs;
 }
 
+/** Una jornada está en ejecución cuando está publicada, ya empezó y aún no llega su hora de fin. */
+export function isRunning(status: string, startMs: number, endMs: number, nowMs: number): boolean {
+  return status === "Publicada" && nowMs >= startMs && nowMs < endMs;
+}
+
 export function notificationRecipients(persona: "voluntario" | "coordinador" | "admin", volunteerId: string): string[] {
   if (persona === "coordinador") return ["coord"];
   if (persona === "voluntario") return [volunteerId];
